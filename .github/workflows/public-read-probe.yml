@@ -1,0 +1,15 @@
+name: Public review access probe
+# Synthetic file-body marker: cedar-g70hiv9seoc
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/public-read-probe.yml']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Emit a runtime-only synthetic record
+        run: |
+          printf 'LOG_ONLY run=%s utc=%s\n' "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
